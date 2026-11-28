@@ -1460,12 +1460,20 @@
         }
       };
 
-      if (window.currentLang === "ES") return;
-      var t = dict[window.currentLang] || dict.ES;
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.dataset.i18n;
-        if (t[key]) el.innerHTML = t[key];
+      // Guarda el texto original en español la primera vez, para poder volver a él
+      var i18nEls = document.querySelectorAll('[data-i18n]');
+      i18nEls.forEach(function (el) {
+        if (el.__esHTML === undefined) el.__esHTML = el.innerHTML;
       });
+      if (window.currentLang === "ES") {
+        i18nEls.forEach(function (el) { el.innerHTML = el.__esHTML; });
+      } else {
+        var t = dict[window.currentLang] || dict.ES;
+        i18nEls.forEach(function (el) {
+          var key = el.dataset.i18n;
+          if (t[key]) el.innerHTML = t[key];
+        });
+      }
 
       if (typeof window.recalcQuote === 'function') window.recalcQuote();
       if (typeof window.updateCurrencyUI === 'function') window.updateCurrencyUI();
