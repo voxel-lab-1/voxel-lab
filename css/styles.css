@@ -414,7 +414,7 @@
   /* ---------- pillars ---------- */
   .pillars {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
   .pillar {
@@ -2530,3 +2530,235 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
+
+/* ============================================================
+   📱 MOBIL OPTIMIZATION (OPTION 3: EXECUTIVE DOSSIER & BOTTOM DOCK)
+   ============================================================ */
+
+html, body {
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+  touch-action: pan-y !important;
+}
+
+.site-root {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+}
+
+@media (max-width: 768px) {
+  /* Prevent horizontal scrolling & forced zoom out/in */
+  *, *::before, *::after {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Padding & Layout Breathing Room */
+  .wrap {
+    padding: 0 16px !important;
+  }
+
+  section {
+    padding: 44px 0 !important;
+  }
+
+  /* Hero Section Mobile Optimization */
+  .hero {
+    padding: 38px 0 32px !important;
+    text-align: center !important;
+  }
+  .hero .eyebrow {
+    justify-content: center !important;
+  }
+  .hero h1 {
+    font-size: clamp(1.7rem, 7vw, 2.6rem) !important;
+    line-height: 1.08 !important;
+    margin: 0 auto !important;
+  }
+  .hero .sub {
+    font-size: 0.95rem !important;
+    margin: 14px auto 0 !important;
+  }
+  .hero .actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .hero .actions .btn {
+    width: 100% !important;
+    padding: 14px 18px !important;
+  }
+
+  /* Stats Section Mobile 2x2 Grid */
+  .stats .wrap {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .stat {
+    padding: 16px 10px !important;
+  }
+  .stat-num {
+    font-size: 1.4rem !important;
+  }
+  .stat-label {
+    font-size: 0.72rem !important;
+  }
+
+  /* Executive Dossier Grids -> 1 Column */
+  .pain-grid, .pain-grid--4, .pillars, .process, 
+  .portfolio-grid-cards, .quote-cards-grid, 
+  .quote-complexity-grid, .quote-extras-grid, 
+  .speed-metrics-grid, .roi-results-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Executive Dossier Accordions for Mobile */
+  .mobile-accordion-card {
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .mobile-accordion-toggle {
+    width: 100%;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: "FrauncesVL", serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+  }
+  .mobile-accordion-toggle::after {
+    content: "+";
+    font-size: 1.2rem;
+    color: var(--violet);
+    font-family: "JetBrainsMonoVL", monospace;
+    transition: transform 0.25s ease;
+  }
+  .mobile-accordion-card.is-open .mobile-accordion-toggle::after {
+    transform: rotate(45deg);
+    color: var(--cyan);
+  }
+  .mobile-accordion-content {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    background: rgba(0,0,0,0.02);
+  }
+  .mobile-accordion-card.is-open .mobile-accordion-content {
+    display: block;
+  }
+
+  /* Speed Audit & Roi Boxes */
+  .speed-audit-card, .roi-box, .quote-box, .proof {
+    padding: 22px 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .speed-input-box {
+    flex-direction: column !important;
+  }
+  .speed-input-box .btn {
+    width: 100% !important;
+  }
+
+  /* Automation Flow SVG Container Scaling */
+  .flow--long {
+    position: relative;
+    overflow-x: auto !important;
+    padding-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .flow-svg {
+    min-width: 600px !important;
+    height: auto !important;
+  }
+
+  /* Quote Actions Vertical Layout */
+  .quote-actions {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .quote-action-btn {
+    width: 100% !important;
+    padding: 12px 14px !important;
+  }
+
+  /* Floating Bottom Dock (Barra de Acción Rápida Móvil) */
+  .mobile-bottom-dock {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 999;
+    background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 6px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    animation: dockSlideUp 0.4s ease-out;
+  }
+  @keyframes dockSlideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .dock-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    font-family: "JetBrainsMonoVL", monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .dock-btn--wa {
+    background: #25D366;
+    color: #0B0D11;
+  }
+  .dock-btn--quote {
+    background: var(--violet);
+    color: var(--violet-ink);
+  }
+  
+  /* Hide standard thumb floating btn on mobile when bottom dock is present */
+  .thumb-floating-btn {
+    display: none !important;
+  }
+  
+  footer {
+    padding-bottom: 90px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-bottom-dock {
+    display: none !important;
+  }
+}
+
