@@ -1088,8 +1088,8 @@
           audit_wa_share: 'Enviar a WhatsApp',
           audit_opt_btn: 'Optimizar Mi Web Ahora ➔',
           serv_eyebrow: 'Lo que construimos',
-          serv_h2: 'Cuatro piezas, una sola arquitectura',
-          serv_sub: 'Nada de plantillas apiladas: front, back y automatización diseñados para trabajar juntos desde el primer día.',
+          serv_h2: 'Seis piezas, una sola arquitectura',
+          serv_sub: 'Nada de plantillas apiladas: front, back, automatización e IA diseñados para trabajar juntos desde el primer día.',
           serv_p1_tag: 'Página web',
           serv_p1_t: 'Sitios que convierten',
           serv_p1_d: 'Código a medida, no builders genéricos. Velocidad, SSL y estructura pensada para vender, no solo para verse bien.',
@@ -1098,10 +1098,16 @@
           serv_p2_d: 'Toda la experiencia de una app nativa, sin el costo ni la fricción de la App Store. Instalable a un clic.',
           serv_p3_tag: 'Automatización',
           serv_p3_t: 'Cobro y aviso 24/7',
-          serv_p3_d: 'Pasarelas de pago, facturación y notificaciones de confirmación, integradas y corriendo solas, sin intervención manual.',
+          serv_p3_d: 'Pasarelas de pago, facturación y notificaciones de confirmación, integradas y corriendo solas, sin intervención manual. También montamos tu CRM, embudos de venta y seguimiento automático por WhatsApp y correo, para que ningún cliente potencial se quede sin respuesta.',
           serv_p4_tag: 'Desarrollo de software a medida con IA',
           serv_p4_t: 'Construimos más rápido, no más frágil',
           serv_p4_d: 'Desarrollamos soluciones a medida para tu empresa, enfocándonos en tus necesidades.',
+          serv_p5_tag: 'Consultoría en IA',
+          serv_p5_t: 'Optimizamos tus procesos con IA',
+          serv_p5_d: 'Revisamos cómo trabaja tu empresa, detectamos las tareas repetitivas que hoy te cuestan tiempo y dinero, y te entregamos un plan claro de automatización con IA: qué hacer primero, cuánto cuesta y qué resultado esperar. Si quieres, también lo implementamos.',
+          serv_p6_tag: 'Agentes de IA',
+          serv_p6_t: 'Atienden, precalifican y agendan 24/7',
+          serv_p6_d: 'Agentes de inteligencia artificial que responden por WhatsApp e Instagram con el tono de tu marca, resuelven preguntas frecuentes, filtran a los interesados según tus criterios y agendan citas solos. Todo queda registrado en tu CRM y, si hace falta, pasan la conversación a una persona.',
           roi_eyebrow: 'Proyección financiera',
           roi_h2: 'Calcula cuánto dinero te devolverá Voxel Lab',
           roi_sub: 'Nuestras webs y automatizaciones se pagan solas al recuperar clientes perdidos y acelerar ventas 24/7.',
@@ -1290,8 +1296,8 @@
           audit_wa_share: '💬 Send to WhatsApp',
           audit_opt_btn: 'Optimize My Site Now ➔',
           serv_eyebrow: 'What We Build',
-          serv_h2: 'Four pillars, one unified architecture',
-          serv_sub: 'No stacked templates: front, back, and automation designed to work together from day one.',
+          serv_h2: 'Six pillars, one unified architecture',
+          serv_sub: 'No stacked templates: front, back, automation and AI designed to work together from day one.',
           serv_p1_tag: 'Website',
           serv_p1_t: 'High-Converting Sites',
           serv_p1_d: 'Custom code, no generic builders. Speed, SSL, and structure built to sell, not just to look nice.',
@@ -1300,10 +1306,16 @@
           serv_p2_d: 'Full native app experience without App Store friction or extra costs. Installable in one click.',
           serv_p3_tag: 'Automation',
           serv_p3_t: '24/7 Checkout & Alerts',
-          serv_p3_d: 'Payment gateways, invoicing, and confirmation notifications running automatically without manual intervention.',
+          serv_p3_d: 'Payment gateways, invoicing, and confirmation notifications running automatically without manual intervention. We also set up your CRM, sales funnels and automatic follow-up via WhatsApp and email, so no potential client is left without an answer.',
           serv_p4_tag: 'Custom AI Software Development',
           serv_p4_t: 'Built faster, built stronger',
           serv_p4_d: 'We develop custom software tailored specifically to your business operations and needs.',
+          serv_p5_tag: 'AI Consulting',
+          serv_p5_t: 'We optimize your processes with AI',
+          serv_p5_d: 'We review how your company works, find the repetitive tasks that cost you time and money today, and deliver a clear AI automation plan: what to do first, what it costs and what results to expect. If you want, we build it too.',
+          serv_p6_tag: 'AI Agents',
+          serv_p6_t: 'They answer, qualify and book 24/7',
+          serv_p6_d: 'AI agents that reply on WhatsApp and Instagram in your brand voice, answer frequent questions, qualify leads by your criteria and book appointments on their own. Everything is logged in your CRM and, when needed, they hand the conversation to a person.',
           roi_eyebrow: 'Financial Projection',
           roi_h2: 'Calculate how much money Voxel Lab will return to you',
           roi_sub: 'Our websites and automations pay for themselves by recovering lost leads and accelerating sales 24/7.',
@@ -1485,9 +1497,17 @@
       if (m) m.style.display = 'none';
     };
 
+    window.toggleMobileAccordion = function (el) {
+      var card = el.closest('.mobile-accordion-card') || el.parentElement;
+      if (card) {
+        card.classList.toggle('is-open');
+      }
+    };
+
     // Run UI initialization on load
     setTimeout(function () {
       window.updateCurrencyUI();
       window.updateLanguageUI();
     }, 80);
   })();
+
